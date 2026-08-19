@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayomide Studio | Graphic Design & Branding</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #141414;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 40px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Side-by-Side Header Layout */
+        .brand-header-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Logo Styling */
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .logo-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid #00ffd5;
+            object-fit: cover; /* Prevents image stretching */
+            box-shadow: 0 0 15px rgba(0, 255, 213, 0.3);
+            background-color: #222;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-image:hover {
+            transform: scale(1.08);
+        }
+
+        .logo-motto {
+            font-size: 0.75rem;
+            color: #00ffd5;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            background: linear-gradient(to right, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 4s linear infinite;
+        }
+
+        @keyframes rainbow {
+            to { background-position: 200% center; }
+        }
+
+        p.subtitle {
+            color: #888;
+            letter-spacing: 4px;
+            margin-top: 15px;
+            font-weight: 300;
+            text-align: center;
+        }
+
+        /* Portfolio Cards Grid */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            width: 90%;
+            max-width: 1100px;
+            padding: 30px 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 50px 20px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            background: #fff;
+            color: #000;
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 255, 213, 0.2);
+        }
+
+        /* Contact Section */
+        .contact-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #222;
+            border-radius: 20px;
+            padding: 35px 20px;
+            margin: 20px 0 40px;
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .phone-display {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #00ffd5;
+            letter-spacing: 2px;
+            margin: 10px 0 15px;
+        }
+
+        .email-display {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ff00c8;
+            letter-spacing: 1px;
+            margin: 0 0 25px;
+        }
+
+        /* Button Group */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .chat-btn {
+            display: inline-block;
+            padding: 16px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .whatsapp-btn {
+            background: #00ffd5;
+            color: #000;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            background: #fff;
+            box-shadow: 0 0 20px rgba(0, 255, 213, 0.4);
+        }
+
+        .gmail-btn {
+            background: #ff00c8;
+            color: #fff;
+        }
+
+        .gmail-btn:hover {
+            transform: scale(1.05);
+            background: #fff;
+            color: #000;
+            box-shadow: 0 0 20px rgba(255, 0, 200, 0.4);
+        }
+
+        /* Image Zoom Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 280px;  /* Equal width and height for a perfect circle */
+            height: 280px;
+            border-radius: 50%;
+            border: 3px solid #00ffd5;
+            object-fit: cover; /* Prevents stretching into an oval */
+            box-shadow: 0 0 30px rgba(0, 255, 213, 0.6);
+            animation: zoomIn 0.3s ease;
+        }
+
+        @media (min-width: 600px) {
+            .modal-content {
+                width: 380px;
+                height: 380px;
+            }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #00ffd5;
+        }
+
+        footer {
+            margin-top: auto;
+            width: 100%;
+            padding: 30px 20px;
+            background: #080808;
+            text-align: center;
+            border-top: 1px solid #1a1a1a;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-header-wrapper">
+            <!-- Logo tied to the left side -->
+            <div class="logo-container">
+                <img src="P1.JPG" alt="P1 Logo" class="logo-image" id="logoImg">
+                <div class="logo-motto">In God We Trust</div>
+            </div>
+
+            <!-- Studio Name -->
+            <h1>Ayomide Studio</h1>
+        </div>
+
+        <p class="subtitle">GRAPHIC DESIGN • BRANDING • WEB</p>
+    </header>
+
+    <!-- Navigation Buttons -->
+    <div class="container">
+        <a href="branding.html" class="card">BRANDING</a>
+        <a href="web.html" class="card">WEB DESIGN</a>
+        <a href="illustration.html" class="card">ILLUSTRATION</a>
+    </div>
+
+    <!-- Contact Box -->
+    <div class="contact-card">
+        <p style="margin: 0; color: #aaa; text-transform: uppercase; letter-spacing: 2px;">Reach Me Directly</p>
+        <div class="phone-display">08074931115</div>
+        <div class="email-display">arikaweayomide428@gmail.com</div>
+        
+        <div class="btn-group">
+            <!-- WhatsApp Chat Link -->
+            <a href="https://wa.me/2348074931115" target="_blank" class="chat-btn whatsapp-btn">
+                CHAT ON WHATSAPP
+            </a>
+
+            <!-- Direct Gmail Chat Link -->
+            <a href="https://chat.google.com/" target="_blank" class="chat-btn gmail-btn">
+                CHAT ON GMAIL
+            </a>
+        </div>
+    </div>
+
+    <!-- Zoom Pop-up Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close-btn" id="closeBtn">&times;</span>
+        <img class="modal-content" id="zoomedImg">
+    </div>
+
+    <footer>
+        <p>© Ayomide Studio. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const modal = document.getElementById("imageModal");
+        const logoImg = document.getElementById("logoImg");
+        const zoomedImg = document.getElementById("zoomedImg");
+        const closeBtn = document.getElementById("closeBtn");
+
+        // Open Modal on Image Click
+        logoImg.onclick = function() {
+            modal.style.display = "block";
+            zoomedImg.src = this.src;
+        }
+
+        // Close Modal on Close Button Click
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Close Modal on Outside Click
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
